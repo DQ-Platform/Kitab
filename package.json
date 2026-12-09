@@ -1,0 +1,28 @@
+{
+  "name": "kitabpro",
+  "productName": "KitabPro",
+  "version": "1.0.0",
+  "description": "Test kitabı və sınaq vərəqi hazırlama proqramı",
+  "main": "main.js",
+  "author": "DQ Platform",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "docx": "^9.0.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "az.kitabpro.app",
+    "productName": "KitabPro",
+    "files": ["main.js", "preload.js", "lib/**/*", "renderer/**/*", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false }
+  }
+}
